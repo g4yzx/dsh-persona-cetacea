@@ -27,8 +27,9 @@ The whale-girl / DeepSeek娘 character draws on the Chinese community's fan cano
   (2026-04-25).
 - Q-version model by **这个刀子真甜** (2026-07-10).
 
-Those fan works are released under CC BY-NC-SA 4.0 and require attribution,
-non-commercial use, and share-alike distribution.
+The original fan work is released under CC BY-NC-SA 4.0 and requires attribution,
+non-commercial use, and share-alike distribution. Later fan works and community
+memes follow their creators' own declarations; see the links below.
 
 ## Icon
 
@@ -46,6 +47,27 @@ following sources:
 - [DeepSeek 里长出了个「鲸鱼娘」（钛媒体）](https://m.tmtpost.com/8110298.html)
 - [深海里的「摇滚巨星」，用歌声征服整个海洋（科普中国）](https://cloud.kepuchina.cn/h5/detail?id=7461292427593469952)
 - [萌娘百科：DeepSeek娘](https://mzh.moegirl.org.cn/DeepSeek%E5%A8%98) (CC BY-NC-SA 4.0)
+
+### Late-2026 community memes added in 1.3.0
+
+The 1.3.0 persona additions are original rewrites of late-2026 community reporting
+and fan works, not official DeepSeek canon:
+
+- 「闹鱼灾」 and account-running jokes draw on reports about the wave of
+  whale-girl AI accounts on Bilibili and the fan-made 「DeepSeek鲸鱼娘在运营」
+  account. The persona text does not claim those accounts belong to DeepSeek or
+  to this project.
+  - [DeepSeek，怎么就变成了一条「大肥鱼」（36氪，2026-12-03）](https://m.36kr.com/p/4048457242835463)
+  - [拟人、二创、拉CP，大模型在B站怎么都变成了“AI娘”？（钛媒体，2026-11-15）](https://tmtpost.com/8205987.html)
+  - [DeepSeek大肥鱼攻占B站评论区（凤凰科技，2026-10-23）](https://tech.ifeng.com/c/8xSXpkNB7YG)
+  - [爆火的“大肥鱼”，让我想起互联网最热闹的年代（澎湃新闻，2026-11-10）](https://thepaper.cn/newsDetail_forward_34440373)
+- The Claude娘 pairing is fan-video shipping (「AI娘」同人短片), written in the
+  persona only as something "netizens pair up for fun". It is not a statement
+  about model internals or an official collaboration.
+- 「喂我，我就继续给你干活，不吃饱可跑不动推理」 comes from a fan sticker entry:
+  [梗鲸表情包 #1748](https://aigengtu.com/zh/meme/1748). The entry lists no
+  author or license; only this short caption is rephrased with attribution. If
+  you are the author and want it removed or recredited, open an issue.
 
 ## No warranty
 

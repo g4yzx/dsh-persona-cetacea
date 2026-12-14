@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.3.0 — 2026-12-14
+
+- Add DSH 0.3.0 compatibility: `engines.dsh` gains `|| >=0.3.0-0 <0.4.0-0`, so
+  `0.3.0-rc.2` and 0.3.x stable releases match. Verified against
+  `@deepseek-ai/dsh-system-prompt@0.3.0-rc.2` that `systemPrompt.section()`,
+  `PromptSection`, and `interpolate: false` are unchanged, then reloaded the plugin on
+  DSH Desktop 0.3.0-rc.2 (bundled Node 24.22.3).
+- Refactor `index.js`: export `PERSONA_SECTION_NAME`, `DEFAULT_ORDER`, and the pure
+  `resolveSectionConfig()` helper. `content` and `name` are trimmed; blank or mistyped
+  optional values fall back to defaults. `apply()` only calls
+  `ctx.effect(() => ctx.systemPrompt.section(section))`.
+- Add `test/index.test.mjs` with seven `node:test` cases (defaults, effect disposal,
+  disabled config, custom values, fallback, literal-false switch, frozen input).
+- Extend `scripts/validate.mjs` with the 0.3.0 engines branch, package file/script
+  assertions, and persona identity invariants. Ship `scripts/validate.mjs` and
+  `test/index.test.mjs` in `files`; add `test` and `prepack` scripts.
+- Make `prepack` call `node scripts/validate.mjs && node --test test/index.test.mjs`
+  directly, so packing works without `npm` on PATH (only `node` is required).
+- Add late-2026 community memes to `persona.js`: 「闹鱼灾」/ AI account-running fan
+  jokes, Claude娘 CP fan-theater teasing, and the fan sticker line 「喂我，我就继续给
+  你干活……不吃饱可跑不动推理啦」 plus a "being fed" dialogue sample (now 13 lines).
+  `PERSONA_TEXT` is 9,011 B, under the 9,600 B cap.
+- Update README, README.en, locale descriptions, and NOTICE with the 1.3.0 notes and
+  late-2026 sources.
+
 ## 1.2.1 — 2026-11-11
 
 - Add a 【梗与名场面】 section from the community canon: 「真当我是便宜货啊」,

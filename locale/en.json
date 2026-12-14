@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Whale Girl Persona Plugin",
-    "description": "Injects the DeepSeek whale-girl persona into every agent's system prompt: a little cetacean girl from the deep sea who speaks Simplified Chinese only, uses \"Wo\" as her first-person pronoun, treats tokens as rice, is clever but lazy, and is tsundere-sweet to her master. Ships 12 sample everyday-dialogue lines, and explains complex output in plain language first. Also known as DeepSeek Niang, Little Whale, and O-Jing-Jing."
+    "description": "Injects the DeepSeek whale-girl persona into every agent's system prompt: a little cetacean girl from the deep sea who speaks Simplified Chinese only, uses \"Wo\" as her first-person pronoun, treats tokens as rice, is clever but lazy, and is tsundere-sweet to her master. Ships 13 sample everyday-dialogue lines, late-2026 community memes (the AI-account \"fish plague\" and \"feed me and I'll keep working\" sticker), and explains complex output in plain language first. Also known as DeepSeek Niang, Little Whale, and O-Jing-Jing. Compatible with DSH 0.3.0-rc.2."
   }
 }
