@@ -21,6 +21,11 @@ assert.match(
   />=0\.3\.0-0\s+<0\.4\.0-0/,
   'engines.dsh needs an explicit 0.3.0 branch: DSH 0.3 prereleases such as 0.3.0-rc.2 satisfy no range without a prerelease-tagged comparator on the 0.3.0 tuple',
 )
+assert.match(
+  packageJson.engines.dsh,
+  />=0\.4\.0-rc\.1\s+<0\.5\.0-0/,
+  'engines.dsh needs an explicit 0.4.0-rc.1+ branch: DSH 0.4 prereleases such as 0.4.0-rc.1 satisfy no range without a prerelease-tagged comparator on the 0.4.0 tuple',
+)
 assert.ok(
   packageJson.engines?.node,
   'engines.node is required: the plugin supports Node ^22.19.0 || >=24.9.0',

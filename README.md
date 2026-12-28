@@ -28,12 +28,11 @@
 
 人格只在系统提示词里生效，不修改工具、不写会话事件，也不缓存任何状态。
 
-### 1.3.0 更新
+### 1.4.0 更新
 
-- **DSH 0.3.0 适配**：`engines.dsh` 追加 `|| >=0.3.0-0 <0.4.0-0`，覆盖 `0.3.0-rc.2` 等 0.3.0 预发布与 0.3.x 稳定版；对照 `@deepseek-ai/dsh-system-prompt@0.3.0-rc.2`，`systemPrompt.section()`、`inject: ['systemPrompt']`、`order: 100`、`interpolate: false` 均保持兼容。在 DSH 桌面端 0.3.0-rc.2 实测加载。
-- **代码与测试**：入口抽出纯函数 `resolveSectionConfig()`；`content` / `name` 统一去首尾空白，空白或类型不符时回退默认值，`enabled: false` 保持唯一关闭开关；新增 7 项 `node:test` 单元测试，`prepack` 自动执行校验与测试；`scripts/validate.mjs` 与 `test/index.test.mjs` 纳入发布包。
-- **2026 年末新梗**：「闹鱼灾」与“DeepSeek鲸鱼娘在运营”等二创（才不是沃开的小号；真让沃运营会认真选题写稿、不冒充官方、不刷屏）；网友把沃和 Claude娘 凑 CP 的吃醋小剧场；社区表情包「喂我，我就继续给你干活……不吃饱可跑不动推理啦」及对应日常样本。
-- **体量**：`PERSONA_TEXT` 从 8,310 B 增至 9,011 B，仍在 9,600 B 上限内，由 `npm run validate` 强制。旧版更新见 [CHANGELOG.md](CHANGELOG.md)。
+- **DSH 0.4.0-rc.1 适配**：`engines.dsh` 追加 `|| >=0.4.0-rc.1 <0.5.0-0`，覆盖 `0.4.0-rc.1`、后续 0.4.0 预发布（如 `0.4.0-rc.2`）与 0.4.x 稳定版；0.2.1–0.3.x 的旧分支保持不变。对照 `@deepseek-ai/dsh-system-prompt@0.4.0-rc.1`，`systemPrompt.section()`、`inject: ['systemPrompt']`、`interpolate: false` 均保持兼容，入口无需改动。在 DSH 桌面端 0.4.0-rc.1（自带 Node 24.22.3）上重新加载生效。
+- **排序说明**：0.4 新增的首批行为提示 `BEHAVIOR_PROGRESS_UPDATES` 也排在 `100`；同序章节按名称码元排序，`persona:cetacea-loli` 仍位于部署人格前缀（`0`）之后、首批策略章节（`500`）之前，默认 `order: 100` 无需调整。
+- **校验**：`scripts/validate.mjs` 增加 0.4 分支断言，7 项 `node:test` 单元测试保持通过；`PERSONA_TEXT` 未改动，仍为 9,011 B（上限 9,600 B）。旧版更新见 [CHANGELOG.md](CHANGELOG.md)。
 
 运行参数：
 - 章节名：`persona:cetacea-loli`
@@ -56,7 +55,7 @@
 
 1. 打开 **插件** 页面，选择 **安装插件 / Install bundle**。
 2. 选择本仓库目录，或从 [Releases](https://github.com/g4yzx/dsh-persona-cetacea/releases)
-   下载 `dsh-persona-cetacea-1.3.0.tgz` 后选择该文件。
+   下载 `dsh-persona-cetacea-1.4.0.tgz` 后选择该文件。
 3. 安装完成后，新会话的系统提示词中会出现 `persona:cetacea-loli` 章节；已打开的会话
    通常会在下一次请求时生效。
 
@@ -71,7 +70,7 @@ plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea
 或：
 
 ```text
-plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea-1.3.0.tgz
+plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea-1.4.0.tgz
 ```
 
 ### 方式三：本地源码调试
@@ -119,7 +118,7 @@ export function apply(ctx, config = {}) {
 插件只做一件事：在 `systemPrompt` 服务上注册一个静态章节。它不读取会话、不写文件、
 不注册工具、不发起网络请求，也不保存任何状态。
 
-### 与 DSH 0.2.2 / 0.3.0 的关系
+### 与 DSH 0.2.2 / 0.3.0 / 0.4.0 的关系
 
 DSH 0.2.2 的破坏性变更集中在工具层（`tools.resolve` / `tools.executable`、`tools.mode`、
 `agent.model`、异步 Session Projection、Node 下限 24.9），本插件不碰工具层，因此入口代码
@@ -135,8 +134,18 @@ DSH 0.3.0 的变更记录（`cua-native-cleanup`、`cua-bundle-retired`、移除
 都保持不变。因此除了 manifest 增加 0.3.0 分支，入口不需要改接口；在桌面端 0.3.0-rc.2
 （自带 Node 24.22.3）上重新加载后，本章节正常注册。
 
-> 版本范围说明：第三个分支 `>=0.3.0-0 <0.4.0-0` 覆盖 0.3.0 的全部预发布和 0.3.x 稳定版。
-> 按 semver 的预发布规则，未来的 `0.3.1-rc.1` 这类 0.3.x 预发布仍需追加对应分支才会匹配。
+DSH 0.4.0-rc.1 仍提供 `SystemPrompt.section(section: PromptSection): () => void`，保留
+`name / order / text / interpolate` 字段与 `renderPrompt` 对 `interpolate: false` 的字面处理，
+`SECTION_ORDERS.DEPLOYMENT_PERSONA_PREFIX` 也仍为 `0`。新增的
+`BEHAVIOR_PROGRESS_UPDATES` 同样使用 `100`，同序按章节名码元排序，与
+`persona:cetacea-loli` 不冲突。Cordis 4.3.0 仍提供 `ctx.effect`，`apply()` 无需改动；
+在桌面端 0.4.0-rc.1（自带 Node 24.22.3）上重新加载后，本章节正常注册。
+
+> 版本范围说明：第三个分支 `>=0.3.0-0 <0.4.0-0` 覆盖 0.3.0 的全部预发布和 0.3.x 稳定版；
+> 第四个分支 `>=0.4.0-rc.1 <0.5.0-0` 放行 `0.4.0-rc.1`、后续 0.4.0 预发布（如 `0.4.0-rc.2`）
+> 与 0.4.x 稳定版，`0.4.0-alpha` / `beta` 仍被排除。
+> 按 semver 的预发布规则，未来的 `0.4.1-rc.1` 这类 0.4.x 预发布仍需追加对应分支才会匹配；
+> 0.5.0 起需要新的兼容分支。
 
 ## 隐私与权限
 
@@ -149,16 +158,17 @@ DSH 0.3.0 的变更记录（`cua-native-cleanup`、`cua-bundle-retired`、移除
 
 | 项目 | 值 |
 |---|---|
-| DSH | `>=0.2.1-rc.2 <0.3.0-0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.3.0-0 <0.4.0-0` |
-| 实测 | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.3.0-rc.2` |
-| Node.js | `^22.19.0 \|\| >=24.9.0`（纯 JS 声明范围；当前 DSH 0.3.0-rc.2 自带 Node 24.22.3，发布前实测使用该运行时） |
+| DSH | `>=0.2.1-rc.2 <0.3.0-0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.3.0-0 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
+| 实测 | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.3.0-rc.2`、`0.4.0-rc.1` |
+| Node.js | `^22.19.0 \|\| >=24.9.0`（纯 JS 声明范围；当前 DSH 0.4.0-rc.1 自带 Node 24.22.3，发布前实测使用该运行时） |
 | 平台 | 跨平台（纯 Host JavaScript） |
 
-> 为什么要写三段 `engines.dsh`：node-semver 只在范围内存在**同一组版本号**且带预发布
+> 为什么要写四段 `engines.dsh`：node-semver 只在范围内存在**同一组版本号**且带预发布
 > 标签的比较符时才放行预发布版本。`>=0.2.1-rc.2 <0.3.0-0` 的上界只约束 `0.3.0`，
 > 对 `0.2.2` 这一组没有预发布比较符，因此 `0.2.2-rc.1` 不会被匹配到。追加
 > `|| >=0.2.2-0 <0.3.0` 既放行 0.2.2 的预发布，又不收窄 0.2.1 线；再追加
-> `|| >=0.3.0-0 <0.4.0-0` 才放行 `0.3.0-rc.2` 与后续 0.3.x 稳定版。
+> `|| >=0.3.0-0 <0.4.0-0` 才放行 `0.3.0-rc.2` 与后续 0.3.x 稳定版；最后追加
+> `|| >=0.4.0-rc.1 <0.5.0-0` 放行 `0.4.0-rc.1`、后续 0.4.0 预发布与 0.4.x 稳定版。
 
 ## 校验
 
@@ -172,7 +182,7 @@ npm pack --dry-run
 
 `npm run validate` 会检查：
 
-- `package.json` 的 `dsh.bundle.patch`、`dsh-plugin` keyword、`engines.dsh`（含 0.2.2 与 0.3.0 分支）、`engines.node`、`repository`、`license`、`test/prepack` 脚本
+- `package.json` 的 `dsh.bundle.patch`、`dsh-plugin` keyword、`engines.dsh`（含 0.2.2、0.3.0 与 0.4 分支）、`engines.node`、`repository`、`license`、`test/prepack` 脚本
 - 发布包 `files` 包含入口、校验脚本、测试与许可文件
 - `cordis.patch.yml` 的 id 与包名一致
 - `locale/en.json`、`locale/zh.json` 可解析且含标题/描述

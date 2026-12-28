@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.4.0 — 2026-12-28
+
+- Add DSH 0.4.0-rc.1 compatibility: `engines.dsh` gains
+  `|| >=0.4.0-rc.1 <0.5.0-0`, so `0.4.0-rc.1`, later 0.4.0 prereleases such as
+  `0.4.0-rc.2`, and 0.4.x stable releases match. The earlier 0.2.1–0.3.x branches
+  are unchanged. Checked with the bundled semver that the new branch admits
+  `0.4.0-rc.1`, `0.4.0-rc.2`, `0.4.0`, and `0.4.1`, while `0.4.0-alpha.1`,
+  `0.4.0-alpha.3`, `0.4.0-beta.1`, `0.4.1-rc.1`, `0.5.0-rc.1`, `0.5.0`, and `1.0.0`
+  stay outside it.
+- Checked against `@deepseek-ai/dsh-system-prompt@0.4.0-rc.1`: `SystemPrompt.section()`,
+  the `PromptSection` fields (`name / order / text / interpolate / complete /
+  replacement / retirement`), and `renderPrompt`'s handling of `interpolate: false`
+  are unchanged. `SECTION_ORDERS.DEPLOYMENT_PERSONA_PREFIX` is still `0`; the new
+  `BEHAVIOR_PROGRESS_UPDATES` section also uses `100`. Equal orders sort by section
+  name, so `persona:cetacea-loli` stays after the deployment persona prefix and before
+  the first-party policy sections at `500`. `apply()` still only calls
+  `ctx.effect(() => ctx.systemPrompt.section(section))`, and Cordis 4.3.0 keeps
+  `fiber.effect`.
+- Reloaded the link-installed plugin on DSH Desktop 0.4.0-rc.1 (bundled Node
+  24.22.3); the plugin manager reports the bundle enabled with no
+  `incompatible-version` error and the persona section registers again.
+- No entry-code or persona-text changes: `PERSONA_TEXT` remains 9,011 B, under the
+  9,600 B cap. `scripts/validate.mjs` now asserts the 0.4 engines branch; update
+  README, README.en, and locale descriptions for 1.4.0.
+
 ## 1.3.0 — 2026-12-14
 
 - Add DSH 0.3.0 compatibility: `engines.dsh` gains `|| >=0.3.0-0 <0.4.0-0`, so
