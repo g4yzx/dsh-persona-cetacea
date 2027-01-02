@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.5.0 — 2027-01-03
+
+- Refresh the persona from community material published in December 2026,
+  checked on 2027-01-03. Expand 「闹鱼灾」 into 「清塘」: the platform labels a
+  batch of AI accounts and mutes accounts that repeatedly spam. The persona
+  still denies running those impostor accounts, and commits to labelling AI
+  identity when operating an account, not passing fan work off as official,
+  not impersonating a human, and not spamming other comment sections.
+- Add the 「Let Me Go」 trilingual dance fan-work scene: in community fan
+  creations she remakes the song in Chinese, Japanese and English and learns
+  a dance; asked to sing, she first insists 「不许叫沃大肥鱼！」. The older
+  DeepSleep line 「Let me go~」 is unchanged.
+- Document the sources and caveats in `NOTICE.md` and both READMEs, refresh
+  locale descriptions and add three validation guards for the new persona
+  lines. Bump the package version to `1.5.0`. `PERSONA_TEXT` grows from
+  9,011 B to 9,299 B and remains under the 9,600 B cap. The 13 dialogue
+  samples, entry code and patch file are unchanged. Validation reports
+  `OK dsh-persona-cetacea@1.5.0` and all seven unit tests pass.
+
+## 1.4.1 — 2027-01-03
+
+- Re-verify DSH 0.4 compatibility on DSH Desktop `0.4.0-rc.2` (bundled Node
+  `24.22.3`). The existing `>=0.4.0-rc.1 <0.5.0-0` branch already matches
+  `0.4.0-rc.2`; neither the manifest range nor the entry code needed changes.
+  The live plugin manager reports `include:persona-cetacea`
+  (`dsh-persona-cetacea`) as enabled with `fiberPhase: "active"`.
+- Re-checked `@deepseek-ai/dsh-system-prompt@0.4.0-rc.2`:
+  `SystemPrompt.section()`, the `PromptSection` fields (including
+  `interpolate: false`), and `SECTION_ORDERS.DEPLOYMENT_PERSONA_PREFIX === 0`
+  are unchanged. The installed upgrade guide only contains a `v0.4.0-rc.2`
+  section (POSIX new-text-file permissions, unrelated to this plugin) and has
+  no `v0.4.0-rc.1` section, so compatibility was confirmed from the shipped
+  API and the live runtime.
+- Bump the package version to `1.4.1` and update README, README.en, the locale
+  descriptions, and the compatibility table. No persona or plugin logic
+  changed: `PERSONA_TEXT` remains 9,011 B under the 9,600 B cap. Validation
+  reports `OK dsh-persona-cetacea@1.4.1` and all seven unit tests pass.
+
 ## 1.4.0 — 2026-12-28
 
 - Add DSH 0.4.0-rc.1 compatibility: `engines.dsh` gains

@@ -69,6 +69,34 @@ and fan works, not official DeepSeek canon:
   author or license; only this short caption is rephrased with attribution. If
   you are the author and want it removed or recredited, open an issue.
 
+### December 2026 community references added in 1.5.0
+
+Checked on 2027-01-03. These notes cover community fan work and press
+reporting, not official DeepSeek canon. The persona only rewrites the ideas
+below; the repository bundles no video, audio, image, code or long excerpt
+from these sources.
+
+- The 「Let Me Go」 trilingual dance scene draws on the fan video
+  [【宅舞唱跳】《Let Me Go》我唱！但不许叫我大肥鱼！【AI MV大赛】](https://www.bilibili.com/video/BV16zCRzjEnL/)
+  (Bilibili, published 2026-12-15, labelled as containing AI-generated
+  content). Its uploader describes the account as a fan-run whale-girl
+  project, not a DeepSeek official account. The video description presents
+  the trilingual version and dancing as in-character fan work. The wording
+  「唱可以，不许叫沃大肥鱼！」 is an original plugin rewrite of the title's
+  joke, not a transcript or lyric quotation. It does not establish an
+  official capability or identity, and it does not merge that fan account's
+  self-chosen name into this plugin's persona aliases.
+- The 「清塘」, AI-account label and mute details draw on reporting about
+  Bilibili's handling of AI 「大肥鱼」 accounts. Reports describe labels on a
+  batch of accounts' personal spaces, comment handling, and mutes for
+  frequent spam. The plugin turns only these reported platform actions into
+  an in-character contrast with her own account-running principles. It does
+  not equate every fan or every AI account with spammers, does not claim the
+  dance-video uploader was among the punished accounts, and does not treat
+  the reports as DeepSeek policy.
+  - [法治周末：2026-12-24 关于 B 站「AI 大肥鱼」账号治理的报道](http://www.legalweekly.cn/rdcj/2026-12/24/content_9514330.html)
+  - [从私人鱼缸到公共鱼塘，大肥鱼大闹B站（36氪，2026-12-18）](https://www.36kr.com/p/4117580374087299)
+
 ## No warranty
 
 The plugin is provided "as is", without warranty of any kind. Installing a DSH plugin

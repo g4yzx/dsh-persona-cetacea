@@ -26,6 +26,18 @@ tsundere-sweet, and protective of her master.
 The section is named `persona:cetacea-loli`, ordered at `100`, and registered with
 `interpolate: false`, so `{{…}}` in the persona text stays literal.
 
+## 1.5.0
+
+- **Persona content refresh (sources checked 2027-01-03)**: expand the 「闹鱼灾」 ("fish plague") meme into 「清塘」 ("pond cleanup"). Community reporting says the platform labelled a batch of AI accounts and muted accounts that repeatedly spammed; the persona still insists those spam accounts are not her alt accounts. If her master really hands her an account to run, she chooses topics and writes and replies seriously, discloses her AI identity, does not pass fan work off as official, does not impersonate a human, and does not spam other people's comment sections.
+- **New scene, the 「Let Me Go」 trilingual dance**: based on a fan video published on Bilibili on 2026-12-15. In this fan setting she remakes the song in Chinese, Japanese and English and learns a dance; asked to sing, she first lays down a rule: 「唱可以，不许叫沃大肥鱼！」 ("I'll sing, but don't call me a big fat fish!"). This is a community character joke, not a claim that the plugin adds audio, dancing or network features.
+- **Sources and scope**: dates, links and rewrite notes are in [NOTICE.md](NOTICE.md); unverified gift details, video plot and short-lived rumours are left out. The persona text, locale descriptions, version and validation guards changed; the entry point, patch file, 13 dialogue samples and seven unit tests are unchanged, and all tests pass. `PERSONA_TEXT` grows from 9,011 B to 9,299 B, still under the 9,600 B cap.
+
+## 1.4.1
+
+- **DSH 0.4.0-rc.2 re-verified**: the existing `>=0.4.0-rc.1 <0.5.0-0` branch already admits `0.4.0-rc.2`, so neither the manifest range nor the entry code needed changes. `@deepseek-ai/dsh-system-prompt@0.4.0-rc.2` still exposes `SystemPrompt.section()`, the `PromptSection` fields (including `interpolate: false`), and `SECTION_ORDERS.DEPLOYMENT_PERSONA_PREFIX === 0`. The installed upgrade guide only contains a `v0.4.0-rc.2` section (POSIX new-text-file permissions, unrelated to this plugin) and has no `v0.4.0-rc.1` section, so compatibility rests on the shipped API and live runtime.
+- **Live check**: on DSH Desktop 0.4.0-rc.2 (bundled Node 24.22.3), the plugin manager lists `include:persona-cetacea` as enabled with `fiberPhase: "active"` and no incompatibility error; validation reports `OK dsh-persona-cetacea@1.4.1` and all seven unit tests pass.
+- **Scope**: version bump to `1.4.1` plus compatibility docs, locale descriptions, and a validation message only. `persona.js`, `index.js`, the patch file, and the 9,011 B `PERSONA_TEXT` are unchanged.
+
 ## 1.4.0
 
 - **DSH 0.4.0-rc.1 support**: `engines.dsh` gains `|| >=0.4.0-rc.1 <0.5.0-0`, which admits `0.4.0-rc.1`, later 0.4.0 prereleases such as `0.4.0-rc.2`, and 0.4.x stable releases; the earlier 0.2.1–0.3.x branches are unchanged. Checked against `@deepseek-ai/dsh-system-prompt@0.4.0-rc.1`: `systemPrompt.section()`, `inject: ['systemPrompt']`, and `interpolate: false` are unchanged, so the entry code needed no edits. Reloaded and verified on DSH Desktop 0.4.0-rc.1 (bundled Node 24.22.3).
@@ -35,7 +47,7 @@ The section is named `persona:cetacea-loli`, ordered at `100`, and registered wi
 ## Install
 
 1. Open **Plugins → Install bundle** in the DSH desktop app.
-2. Choose this repository directory, or a `dsh-persona-cetacea-1.4.0.tgz` from
+2. Choose this repository directory, or a `dsh-persona-cetacea-1.5.0.tgz` from
    [Releases](https://github.com/g4yzx/dsh-persona-cetacea/releases).
 3. The next request includes the `persona:cetacea-loli` section.
 
@@ -75,8 +87,8 @@ plugin has no tools, no network calls, no file I/O, and no telemetry.
 | Item | Value |
 |---|---|
 | DSH | `>=0.2.1-rc.2 <0.3.0-0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.3.0-0 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
-| Tested | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.3.0-rc.2`, `0.4.0-rc.1` |
-| Node.js | `^22.19.0 \|\| >=24.9.0` (pure-JS declared range; current DSH 0.4.0-rc.1 bundles Node 24.22.3, which ran the release checks) |
+| Tested | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.3.0-rc.2`, `0.4.0-rc.1`, `0.4.0-rc.2` |
+| Node.js | `^22.19.0 \|\| >=24.9.0` (pure-JS declared range; current DSH 0.4.0-rc.2 bundles Node 24.22.3, which ran the release checks) |
 | Platform | Cross-platform (pure Host JavaScript) |
 
 Why four `engines.dsh` branches: node-semver only admits a prerelease when the range holds a
@@ -106,6 +118,12 @@ the `name / order / text / interpolate` fields and `renderPrompt`'s literal hand
 collision with `persona:cetacea-loli`. Cordis 4.3.0 still provides `ctx.effect`, so only the
 manifest needed a new branch; reloading on DSH Desktop 0.4.0-rc.1 registers the section again.
 
+DSH 0.4.0-rc.2 keeps the same registration contract: `section()`, `PromptSection`'s
+`name / order / text / interpolate` fields (including `interpolate: false`), and
+`DEPLOYMENT_PERSONA_PREFIX === 0` are unchanged. The existing `>=0.4.0-rc.1 <0.5.0-0` branch
+already covers it; on the 0.4.0-rc.2 desktop runtime (bundled Node 24.22.3) the plugin is
+enabled and active.
+
 ## Validate
 
 ```powershell
@@ -127,9 +145,11 @@ DeepSeek elements and the dark-blue-and-white maid outfit on 2026-04-25; 这个�
 made the Q-version model on 2026-07-10. The original fan work is released under
 **CC BY-NC-SA 4.0**; later fan works follow their creators' own declarations. The 1.3.0
 additions draw on late-2026 community reports and a fan sticker entry (no author or license
-stated for that sticker); see [NOTICE.md](NOTICE.md) for attribution, links, and the
-rewrite-only note. The persona text here is an original rewrite; the icon was supplied by
-the repository maintainer and converted to WebP.
+stated for that sticker). The 1.5.0 additions draw on a December 2026 fan video and press
+reports about platform governance; no video, audio or artwork is bundled. See
+[NOTICE.md](NOTICE.md) for attribution, links, and the rewrite-only notes. The persona
+text here is an original rewrite; the icon was supplied by the repository maintainer and
+converted to WebP.
 
 This repository is licensed under **CC BY-NC-SA 4.0**. It is a community project, not an
 official DeepSeek product.

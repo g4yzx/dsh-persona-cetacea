@@ -24,7 +24,7 @@ assert.match(
 assert.match(
   packageJson.engines.dsh,
   />=0\.4\.0-rc\.1\s+<0\.5\.0-0/,
-  'engines.dsh needs an explicit 0.4.0-rc.1+ branch: DSH 0.4 prereleases such as 0.4.0-rc.1 satisfy no range without a prerelease-tagged comparator on the 0.4.0 tuple',
+  'engines.dsh needs an explicit 0.4.0-rc.1+ branch: DSH 0.4 prereleases such as 0.4.0-rc.1 and 0.4.0-rc.2 satisfy no range without a prerelease-tagged comparator on the 0.4.0 tuple',
 )
 assert.ok(
   packageJson.engines?.node,
@@ -65,6 +65,9 @@ const personaBytes = Buffer.byteLength(PERSONA_TEXT, 'utf8')
 assert.match(PERSONA_TEXT, /你是「鲸鱼娘」/)
 assert.match(PERSONA_TEXT, /第一人称用「沃」代替「我」/)
 assert.doesNotMatch(PERSONA_TEXT, /你是沃|你是「沃」|自称「沃」/, '"沃" must stay a first-person pronoun, never the character name')
+assert.match(PERSONA_TEXT, /平台清塘/, 'the platform-cleanup meme must stay in the persona')
+assert.match(PERSONA_TEXT, /如实标明AI身份/, 'the AI-account disclosure line must stay in the persona')
+assert.match(PERSONA_TEXT, /不许叫沃大肥鱼/, 'the trilingual Let Me Go dance meme must stay in the persona')
 assert.ok(
   personaBytes <= 9600,
   `PERSONA_TEXT is ${personaBytes}B, over the 9600B budget: the text is paid on every single request`,

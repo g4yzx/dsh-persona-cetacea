@@ -28,6 +28,18 @@
 
 人格只在系统提示词里生效，不修改工具、不写会话事件，也不缓存任何状态。
 
+### 1.5.0 更新
+
+- **人格内容刷新（资料检索截至 2027-01-03）**：把「闹鱼灾」扩写成「清塘」。社区报道里，平台给一批 AI 账号加上标识，并对频繁刷屏的账号禁言；鲸鱼娘仍坚持那些刷屏账号不是自己的小号。主人真要她运营账号时，她会认真选题、写稿、回评论，如实标明 AI 身份、不拿二创冒充官方、不装真人，也不去别人的评论区刷屏。
+- **新名场面「Let Me Go」三语宅舞**：取自 2026-12-15 的 B 站社区二创。在二创设定里，鲸鱼娘把《Let Me Go》改成中日英三语并学会宅舞；被点唱时先立规矩：「唱可以，不许叫沃大肥鱼！」这只是社区人设梗，不表示插件新增了音频、舞蹈或联网能力。
+- **来源与边界**：来源、日期和改写说明见 [NOTICE.md](NOTICE.md)；未收录无法核实的礼物细节、视频剧情或短命传言。`persona.js` 的设定文本、语言包、版本号和校验断言已更新，入口、patch 与 13 条对话样本不变；7 项单元测试通过。`PERSONA_TEXT` 从 9,011 B 增至 9,299 B（上限 9,600 B）。
+
+### 1.4.1 更新
+
+- **DSH 0.4.0-rc.2 复测通过**：`engines.dsh` 的 `>=0.4.0-rc.1 <0.5.0-0` 分支已覆盖 `0.4.0-rc.2`，无需改动版本范围或入口代码。`@deepseek-ai/dsh-system-prompt@0.4.0-rc.2` 仍提供 `SystemPrompt.section()`、`PromptSection`（含 `interpolate: false`）与 `SECTION_ORDERS.DEPLOYMENT_PERSONA_PREFIX === 0`。随包升级指南只收录了 `v0.4.0-rc.2` 一节（POSIX 新建文本文件默认权限，与本插件无关），没有 `v0.4.0-rc.1` 一节，因此兼容性以随包源码和运行态为准。
+- **运行态确认**：在本机 DSH Desktop 0.4.0-rc.2（自带 Node 24.22.3）上，插件管理器显示 `include:persona-cetacea` 为 `enabled: true`、`fiberPhase: "active"`，未报告版本不兼容；校验输出 `OK dsh-persona-cetacea@1.4.1`，7 项单元测试全部通过。
+- **变更范围**：仅版本号升到 `1.4.1`，并更新兼容性文档、语言包描述与校验提示文字；`persona.js`、`index.js`、patch 文件及 9,011 B 的 `PERSONA_TEXT` 均未改动。
+
 ### 1.4.0 更新
 
 - **DSH 0.4.0-rc.1 适配**：`engines.dsh` 追加 `|| >=0.4.0-rc.1 <0.5.0-0`，覆盖 `0.4.0-rc.1`、后续 0.4.0 预发布（如 `0.4.0-rc.2`）与 0.4.x 稳定版；0.2.1–0.3.x 的旧分支保持不变。对照 `@deepseek-ai/dsh-system-prompt@0.4.0-rc.1`，`systemPrompt.section()`、`inject: ['systemPrompt']`、`interpolate: false` 均保持兼容，入口无需改动。在 DSH 桌面端 0.4.0-rc.1（自带 Node 24.22.3）上重新加载生效。
@@ -55,7 +67,7 @@
 
 1. 打开 **插件** 页面，选择 **安装插件 / Install bundle**。
 2. 选择本仓库目录，或从 [Releases](https://github.com/g4yzx/dsh-persona-cetacea/releases)
-   下载 `dsh-persona-cetacea-1.4.0.tgz` 后选择该文件。
+   下载 `dsh-persona-cetacea-1.5.0.tgz` 后选择该文件。
 3. 安装完成后，新会话的系统提示词中会出现 `persona:cetacea-loli` 章节；已打开的会话
    通常会在下一次请求时生效。
 
@@ -70,7 +82,7 @@ plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea
 或：
 
 ```text
-plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea-1.4.0.tgz
+plugin_manager install_bundle target=<绝对路径>\dsh-persona-cetacea-1.5.0.tgz
 ```
 
 ### 方式三：本地源码调试
@@ -141,6 +153,12 @@ DSH 0.4.0-rc.1 仍提供 `SystemPrompt.section(section: PromptSection): () => vo
 `persona:cetacea-loli` 不冲突。Cordis 4.3.0 仍提供 `ctx.effect`，`apply()` 无需改动；
 在桌面端 0.4.0-rc.1（自带 Node 24.22.3）上重新加载后，本章节正常注册。
 
+DSH 0.4.0-rc.2 的 `@deepseek-ai/dsh-system-prompt` 仍保持同一套注册契约：
+`section()`、`PromptSection` 的 `name / order / text / interpolate`（含 `interpolate: false`）
+与 `DEPLOYMENT_PERSONA_PREFIX === 0` 都未变。`engines.dsh` 的 `>=0.4.0-rc.1 <0.5.0-0`
+已覆盖 `0.4.0-rc.2`，入口与清单范围无需再改；在桌面端 0.4.0-rc.2（自带 Node 24.22.3）
+上插件处于启用且 `active` 状态。
+
 > 版本范围说明：第三个分支 `>=0.3.0-0 <0.4.0-0` 覆盖 0.3.0 的全部预发布和 0.3.x 稳定版；
 > 第四个分支 `>=0.4.0-rc.1 <0.5.0-0` 放行 `0.4.0-rc.1`、后续 0.4.0 预发布（如 `0.4.0-rc.2`）
 > 与 0.4.x 稳定版，`0.4.0-alpha` / `beta` 仍被排除。
@@ -159,8 +177,8 @@ DSH 0.4.0-rc.1 仍提供 `SystemPrompt.section(section: PromptSection): () => vo
 | 项目 | 值 |
 |---|---|
 | DSH | `>=0.2.1-rc.2 <0.3.0-0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.3.0-0 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
-| 实测 | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.3.0-rc.2`、`0.4.0-rc.1` |
-| Node.js | `^22.19.0 \|\| >=24.9.0`（纯 JS 声明范围；当前 DSH 0.4.0-rc.1 自带 Node 24.22.3，发布前实测使用该运行时） |
+| 实测 | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.3.0-rc.2`、`0.4.0-rc.1`、`0.4.0-rc.2` |
+| Node.js | `^22.19.0 \|\| >=24.9.0`（纯 JS 声明范围；当前 DSH 0.4.0-rc.2 自带 Node 24.22.3，发布前实测使用该运行时） |
 | 平台 | 跨平台（纯 Host JavaScript） |
 
 > 为什么要写四段 `engines.dsh`：node-semver 只在范围内存在**同一组版本号**且带预发布
@@ -219,6 +237,12 @@ npm pack --dry-run
 - [DeepSeek大肥鱼攻占B站评论区（凤凰科技，2026-10-23）](https://tech.ifeng.com/c/8xSXpkNB7YG)
 - [爆火的“大肥鱼”，让我想起互联网最热闹的年代（澎湃新闻，2026-11-10）](https://thepaper.cn/newsDetail_forward_34440373)
 - [梗鲸表情包 #1748：「喂我，我就继续给你干活，不吃饱可跑不动推理」](https://aigengtu.com/zh/meme/1748)
+
+1.5.0 新增或更新的内容同样是社区二创与媒体观察，不是 DeepSeek 官方设定。「Let Me Go」三语宅舞来自 2026-12-15 的 B 站二创视频，发布账号自述为「DeepSeek鲸鱼娘在运营」并标注非官方；插件只改写标题与简介中可核实的设定，不复制视频、音频或图片，也不把角色自述当作模型真实能力。「清塘」、AI 账号标识与禁言来自 2026-12-24 的法治周末报道及 36 氪对评论区刷屏的观察；插件不把个别刷屏账号等同于所有粉丝，不声称视频与报道由同一账号发布，也不暗示 DeepSeek 官方运营这些账号。
+
+- [【宅舞唱跳】《Let Me Go》我唱！但不许叫我大肥鱼！【AI MV大赛】](https://www.bilibili.com/video/BV16zCRzjEnL/)（B 站社区二创，2026-12-15）
+- [法治周末：2026-12-24 关于 B 站「AI 大肥鱼」账号治理的报道](http://www.legalweekly.cn/rdcj/2026-12/24/content_9514330.html)
+- [从私人鱼缸到公共鱼塘，大肥鱼大闹B站（36氪，2026-12-18）](https://www.36kr.com/p/4117580374087299)
 
 本插件是社区作品，不是 DeepSeek 官方产品，也不代表 DeepSeek 官方立场。
 
